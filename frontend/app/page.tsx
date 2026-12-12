@@ -2,18 +2,18 @@
 
 import React, { useState, useEffect } from "react";
 
-const API_BASE = "http://127.0.0.1:8000/api";
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
 
 // Currency formatter for Indian Rupees
 function formatINR(amount: number | null | undefined): string {
-  if (amount === null || amount === undefined || isNaN(amount)) return "₹0";
+  if (amount === null || amount === undefined || isNaN(amount)) return "â‚¹0";
   if (amount >= 10000000) {
-    return `₹${(amount / 10000000).toFixed(2)} Cr`;
+    return `â‚¹${(amount / 10000000).toFixed(2)} Cr`;
   }
   if (amount >= 100000) {
-    return `₹${(amount / 100000).toFixed(2)} L`;
+    return `â‚¹${(amount / 100000).toFixed(2)} L`;
   }
-  return `₹${amount.toLocaleString("en-IN")}`;
+  return `â‚¹${amount.toLocaleString("en-IN")}`;
 }
 
 export default function LedgerLensApp() {
@@ -176,7 +176,7 @@ export default function LedgerLensApp() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-cyan-500 selection:text-black">
-      {/* ─── Top Government & Platform Banner ─── */}
+      {/* â”€â”€â”€ Top Government & Platform Banner â”€â”€â”€ */}
       <header className="border-b border-slate-800/80 bg-slate-900/60 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center space-x-3.5">
@@ -224,7 +224,7 @@ export default function LedgerLensApp() {
           </div>
         </div>
 
-        {/* ─── Tabs Navigation ─── */}
+        {/* â”€â”€â”€ Tabs Navigation â”€â”€â”€ */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex space-x-1 overflow-x-auto border-t border-slate-800/60 pt-1">
           {[
             { id: "overview", label: "Executive Overview", icon: "M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" },
@@ -259,7 +259,7 @@ export default function LedgerLensApp() {
         </div>
       </header>
 
-      {/* ─── Feedback Toast ─── */}
+      {/* â”€â”€â”€ Feedback Toast â”€â”€â”€ */}
       {verificationFeedback && (
         <div className="fixed bottom-6 right-6 z-50 bg-emerald-950 border border-emerald-500/60 text-emerald-200 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 animate-fade-in">
           <svg className="w-5 h-5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -269,7 +269,7 @@ export default function LedgerLensApp() {
         </div>
       )}
 
-      {/* ─── Main Content ─── */}
+      {/* â”€â”€â”€ Main Content â”€â”€â”€ */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
         {/* Core Principles Header Callout */}
         <div className="rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950/40 to-slate-900 p-4 border border-indigo-500/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-lg shadow-indigo-950/20">
@@ -298,7 +298,7 @@ export default function LedgerLensApp() {
           </div>
         </div>
 
-        {/* ─── Top Level KPI Metrics Bar ─── */}
+        {/* â”€â”€â”€ Top Level KPI Metrics Bar â”€â”€â”€ */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
           <div className="bg-slate-900/90 rounded-xl p-4 border border-slate-800 shadow-sm hover:border-slate-700 transition">
             <div className="text-[11px] font-medium text-slate-400">Total Sanctioned</div>
@@ -364,7 +364,7 @@ export default function LedgerLensApp() {
           </div>
         </div>
 
-        {/* ─── TAB 1: EXECUTIVE OVERVIEW ─── */}
+        {/* â”€â”€â”€ TAB 1: EXECUTIVE OVERVIEW â”€â”€â”€ */}
         {activeTab === "overview" && (
           <div className="space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -377,10 +377,10 @@ export default function LedgerLensApp() {
 
                 <div className="space-y-3.5">
                   {[
-                    { label: "Critical Risk (80–100)", count: 4, pct: "0.5%", color: "bg-rose-500", text: "text-rose-400" },
-                    { label: "High Risk (60–79)", count: 11, pct: "1.5%", color: "bg-amber-500", text: "text-amber-400" },
-                    { label: "Moderate Risk (30–59)", count: 165, pct: "22.2%", color: "bg-yellow-500", text: "text-yellow-400" },
-                    { label: "Low / Normal (0–29)", count: 563, pct: "75.8%", color: "bg-emerald-500", text: "text-emerald-400" },
+                    { label: "Critical Risk (80â€“100)", count: 4, pct: "0.5%", color: "bg-rose-500", text: "text-rose-400" },
+                    { label: "High Risk (60â€“79)", count: 11, pct: "1.5%", color: "bg-amber-500", text: "text-amber-400" },
+                    { label: "Moderate Risk (30â€“59)", count: 165, pct: "22.2%", color: "bg-yellow-500", text: "text-yellow-400" },
+                    { label: "Low / Normal (0â€“29)", count: 563, pct: "75.8%", color: "bg-emerald-500", text: "text-emerald-400" },
                   ].map((item, idx) => (
                     <div key={idx} className="space-y-1">
                       <div className="flex justify-between text-xs font-medium">
@@ -404,7 +404,7 @@ export default function LedgerLensApp() {
                   <ul className="list-disc pl-4 space-y-0.5 text-[10px]">
                     <li>Financial Anomaly: Isolation Forest on peer expenditure variance</li>
                     <li>Timeline Discrepancy: Expected completion vs elapsed days</li>
-                    <li>Disbursement Consistency: Payment–Progress gap analysis</li>
+                    <li>Disbursement Consistency: Paymentâ€“Progress gap analysis</li>
                     <li>Duplicate Proposals: Semantic work similarity comparison</li>
                   </ul>
                 </div>
@@ -519,7 +519,7 @@ export default function LedgerLensApp() {
           </div>
         )}
 
-        {/* ─── TAB 2: RISK ALERTS INBOX ─── */}
+        {/* â”€â”€â”€ TAB 2: RISK ALERTS INBOX â”€â”€â”€ */}
         {activeTab === "alerts" && (
           <div className="bg-slate-900/80 rounded-2xl p-5 border border-slate-800 shadow-lg space-y-4">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
@@ -569,11 +569,11 @@ export default function LedgerLensApp() {
                           {alt.risk_level}
                         </span>
                         <span className="font-mono text-xs text-slate-400">{alt.project_id}</span>
-                        <span className="text-xs text-slate-500">•</span>
+                        <span className="text-xs text-slate-500">â€¢</span>
                         <span className="text-xs text-slate-300 font-medium">
                           {alt.district}, {alt.state}
                         </span>
-                        <span className="text-xs text-slate-500">•</span>
+                        <span className="text-xs text-slate-500">â€¢</span>
                         <span className="text-xs text-cyan-400 font-medium">MP: {alt.mp_name}</span>
                       </div>
 
@@ -589,15 +589,15 @@ export default function LedgerLensApp() {
                         <span>
                           Sanctioned: <b className="text-slate-200">{formatINR(alt.sanctioned_amount)}</b>
                         </span>
-                        <span>•</span>
+                        <span>â€¢</span>
                         <span>
                           Physical Progress: <b className="text-slate-200">{alt.physical_progress_pct?.toFixed(1)}%</b>
                         </span>
-                        <span>•</span>
+                        <span>â€¢</span>
                         <span>
                           Financial Util.: <b className="text-slate-200">{(alt.utilization_ratio * 100)?.toFixed(1)}%</b>
                         </span>
-                        <span>•</span>
+                        <span>â€¢</span>
                         <span>
                           Delay: <b className="text-rose-400">{alt.delay_days || 0} days</b>
                         </span>
@@ -629,7 +629,7 @@ export default function LedgerLensApp() {
           </div>
         )}
 
-        {/* ─── TAB 3: PROJECT WORKS DIRECTORY ─── */}
+        {/* â”€â”€â”€ TAB 3: PROJECT WORKS DIRECTORY â”€â”€â”€ */}
         {activeTab === "projects" && (
           <div className="space-y-6">
             <div className="bg-slate-900/80 rounded-2xl p-5 border border-slate-800 shadow-lg space-y-4">
@@ -766,7 +766,7 @@ export default function LedgerLensApp() {
                     onClick={() => setSelectedProject(null)}
                     className="text-slate-400 hover:text-white p-1"
                   >
-                    ✕
+                    âœ•
                   </button>
                 </div>
 
@@ -840,7 +840,7 @@ export default function LedgerLensApp() {
           </div>
         )}
 
-        {/* ─── TAB 4: MP ALLOCATIONS INTELLIGENCE ─── */}
+        {/* â”€â”€â”€ TAB 4: MP ALLOCATIONS INTELLIGENCE â”€â”€â”€ */}
         {activeTab === "mps" && (
           <div className="bg-slate-900/80 rounded-2xl p-5 border border-slate-800 shadow-lg space-y-4">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
@@ -885,7 +885,7 @@ export default function LedgerLensApp() {
                     <th className="pb-2.5 font-semibold">Hon&apos;ble MP Name</th>
                     <th className="pb-2.5 font-semibold">Constituency</th>
                     <th className="pb-2.5 font-semibold">State / UT</th>
-                    <th className="pb-2.5 font-semibold">Allocated Limit (₹)</th>
+                    <th className="pb-2.5 font-semibold">Allocated Limit (â‚¹)</th>
                     <th className="pb-2.5 font-semibold">Anomaly Score</th>
                     <th className="pb-2.5 font-semibold">Peer Dev.</th>
                     <th className="pb-2.5 font-semibold">Data Quality</th>
@@ -939,7 +939,7 @@ export default function LedgerLensApp() {
                               {mp.is_missing_amount ? "MISSING VALUE" : "DUPLICATE ENTRY"}
                             </span>
                           ) : (
-                            <span className="text-emerald-400 text-[10px] font-medium">✓ Clean</span>
+                            <span className="text-emerald-400 text-[10px] font-medium">âœ“ Clean</span>
                           )}
                         </td>
                       </tr>
@@ -950,7 +950,7 @@ export default function LedgerLensApp() {
           </div>
         )}
 
-        {/* ─── TAB 5: HUMAN VERIFICATION DESK ─── */}
+        {/* â”€â”€â”€ TAB 5: HUMAN VERIFICATION DESK â”€â”€â”€ */}
         {activeTab === "verification" && (
           <div className="bg-slate-900/80 rounded-2xl p-5 border border-slate-800 shadow-lg space-y-4">
             <div className="border-b border-slate-800 pb-4">
@@ -974,7 +974,7 @@ export default function LedgerLensApp() {
                   <div className="space-y-1.5 flex-1">
                     <div className="flex items-center gap-2">
                       <span className="font-mono text-xs font-bold text-cyan-400">{c.case_id}</span>
-                      <span className="text-xs text-slate-500">•</span>
+                      <span className="text-xs text-slate-500">â€¢</span>
                       <span className="text-xs font-mono text-slate-300">{c.entity_id}</span>
                       <span
                         className={`px-2 py-0.5 rounded text-[10px] font-bold ${
@@ -1004,13 +1004,13 @@ export default function LedgerLensApp() {
                       onClick={() => handleVerificationDecision(c.case_id, "VERIFIED")}
                       className="px-3 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-xs font-bold text-emerald-300 border border-emerald-500/40 transition"
                     >
-                      ✓ Mark Verified
+                      âœ“ Mark Verified
                     </button>
                     <button
                       onClick={() => handleVerificationDecision(c.case_id, "ACTION_REQUIRED")}
                       className="px-3 py-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600/30 text-xs font-bold text-rose-300 border border-rose-500/40 transition"
                     >
-                      ⚠ Action Required
+                      âš  Action Required
                     </button>
                     <button
                       onClick={() => handleVerificationDecision(c.case_id, "FALSE_SIGNAL")}
@@ -1031,7 +1031,7 @@ export default function LedgerLensApp() {
           </div>
         )}
 
-        {/* ─── TAB 6: EXPLAINABLE AI INSPECTOR ─── */}
+        {/* â”€â”€â”€ TAB 6: EXPLAINABLE AI INSPECTOR â”€â”€â”€ */}
         {activeTab === "inspector" && (
           <div className="bg-slate-900/80 rounded-2xl p-6 border border-slate-800 shadow-lg space-y-6">
             <div>

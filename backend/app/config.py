@@ -1,3 +1,4 @@
+
 """Application configuration using Pydantic Settings."""
 
 from functools import lru_cache
@@ -26,12 +27,30 @@ class Settings(BaseSettings):
     # Database
     database_url: str = "sqlite+aiosqlite:///./ledger_lens.db"
 
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def normalize_database_url(cls, value):
+        if isinstance(value, str):
+            if value.startswith("postgres://"):
+                return value.replace(
+                    "postgres://", "postgresql+asyncpg://", 1
+                )
+            if value.startswith("postgresql://"):
+                return value.replace(
+                    "postgresql://", "postgresql+asyncpg://", 1
+                )
+        return value
+
     # CORS
     allowed_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
 
     @property
     def cors_origins(self) -> List[str]:
-        return [o.strip() for o in self.allowed_origins.split(",") if o.strip()]
+        return [
+            origin.strip()
+            for origin in self.allowed_origins.split(",")
+            if origin.strip()
+        ]
 
     # Data paths (relative to backend/ directory)
     raw_data_dir: str = "../data/raw"
